@@ -1,0 +1,68 @@
+Welcome to the pret wiki!
+### ### ### ### Pret
+### ### ### ### Pret
+### ### ### ### Pret
+> 
+***
+		`@echo off & setlocal EnableExtensions `
+`:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::`
+`::Your code starts in :_main`
+`:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::`
+`::   v1.5 - 01/08/2015 - by Cyberponk - Fixed returning to original path when using RequestAdminElevation`
+`::   v1.4 - 25/05/2015 - by Cyberponk `
+`::   This module includes funcions from included libraries so that you can call`
+`::   them inside the :_main program`
+`::`
+`::   Options`
+`set "_DeleteOnExit=0" &:: if 1, %_TempFile% will be deleted on exit (set to 0 if using library RequestAdminElevation)`
+`:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::`
+`(if "%BatchLibraryPath%"=="" set "BatchLibraryPath=.") &set "_ErrorCode=" &set "#include=call :_include" `
+`set _LibPaths="%~dp0";"%BatchLibraryPath%"&set "_TempFile=%TEMP%\_%~nx0" `
+`echo/@echo off ^& CD /D "%~dp0" ^& goto:_main> "%_TempFile%"  || (echo/Unable to create "%_TempFile%" &echo/Make sure the %%TEMP%% path has Read/Write access and that a file with the same name doesn't exist already &endlocal &md; 2>nul &goto:eof ) &type "%~dpf0" >> "%_TempFile%" &echo/>>"%_TempFile%" &echo goto:eof>>"%_TempFile%" &call :_IncludeLibraries`
+`(if "%_ErrorCode%"=="" (call "%_TempFile%" %*) else (echo/%_ErrorCode% &pause)) & (if "%_DeleteOnExit%"=="1" (del "%_TempFile%")) & endlocal & (if "%_ErrorCode%" NEQ "" (set "_ErrorCode=" & md; 2>nul)) &goto:eof `
+`:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::`
+`:_include lib`
+`set "lib=%~1.bat" &set "_included="`
+  `(if EXIST "%lib%" ( set "_included=1" &echo/>> "%_TempFile%" &type "%lib%" >> "%_TempFile%" & goto:eof )) & for %%a in (%_LibPaths%) do (if EXIST "%%~a\%lib%" ( set "_included=1" &echo/>> "%_TempFile%" &type "%%~a\%lib%" >> "%_TempFile%" &goto:endfor))`
+  `:endfor`
+  `(if NOT "%_included%"=="1" ( set "_ErrorCode=%_ErrorCode%Library '%~1.bat' not fount, aborting...&echo/Verify if the environment variable BatchLibraryPath is pointing to the right path - and has no quotes - or add a custom path to line 25&echo/" )) &goto:eof`
+`:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::`
+`:_IncludeLibraries - Your included libraries go here`
+`::::::::::::::::::::::::::::::::::::::`
+`:: You can add custom paths to this variable:`
+  `set _LibPaths=%_LibPaths%; C:\; \\SERVER\folder`
+
+`:: Add a line for each library you want to include (use quotes for paths with space)`
+`:: Examples:`
+`::  %#include% beep`
+`::  %#include% Network\GetIp`
+`::  %#include% "Files and Folders\GetDirStats"`
+`::  %#include% "c:\Files and Folders\GetDriveSize"`
+`::  %#include% "\\SERVER\batch\SendHello"`
+
+  `%#include% Example`
+
+`goto:eof`
+`::End _IncludeLibraries`
+
+`:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::`
+`:_main - Your code goes here`
+`::::::::::::::::::::::::::::::::::::::`
+
+`echo/Example code:`
+`call :Example "It works!"`
+
+`echo/____________________`
+`echo/Work folder: %CD%`
+`echo/`
+`echo/This file: %0`
+`echo/`
+`echo/Library paths: %_LibPaths%`
+`echo/____________________`
+`echo/Argument 1 = %1`
+`echo/Argument 2 = %2`
+`echo/All Arguments = %*`
+`echo/____________________`
+
+
+		<script>
