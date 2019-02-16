@@ -1,1 +1,2 @@
-Welcome to the pret wiki!
+![](Https://kxl-cdn-static.kixeye.com/siteprod/release-1.82.3-2/modules/common/images/group/warcommander_cover.jpg);"> <div class="kx-group-cover-overlay)
+![v<$>](Https://kxl-cdn-static.kixeye.com/siteprod/release-1.82.3-2/modules/common/images/group/warcommander_cover.jpg)
